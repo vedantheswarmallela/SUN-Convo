@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SUN-C | PDF Editor Studio</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="editor-styles.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <!-- Editor Navigation -->
+    <nav class="editor-nav">
+        <div class="nav-brand">
+            <a href="index.html" class="back-link">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M19 12H5M12 19l-7-7 7-7" />
+                </svg>
+            </a>
+            <span class="brand-text">SUN-C <span style="font-weight: 400; opacity: 0.8;">Editor Studio</span></span>
+        </div>
+        <div class="editor-actions">
+            <div class="file-name" id="currentFileName">Untitled.pdf</div>
+            <button class="btn-save" onclick="saveDocument()">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z" />
+                    <polyline points="17 21 17 13 7 13 7 21" />
+                    <polyline points="7 3 7 8 15 8" />
+                </svg>
+                Save
+            </button>
+            <button class="btn-download" id="downloadBtn" onclick="downloadDocument()" disabled>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                    <polyline points="7 10 12 15 17 10" />
+                    <line x1="12" y1="15" x2="12" y2="3" />
+                </svg>
+                Download
+            </button>
+        </div>
+    </nav>
+
+    <!-- Main Editor Interface -->
+    <div class="editor-container">
+        <!-- Sidebar Tools -->
+        <aside class="editor-sidebar">
+            <div class="tool-group">
+                <h3>Insert</h3>
+                <button class="tool-btn" onclick="activateTool('text')">
+                    <span class="tool-icon">T</span>
+                    <span class="tool-label">Add Text</span>
+                </button>
+                <button class="tool-btn" onclick="document.getElementById('imageInput').click()">
+                    <span class="tool-icon">🖼️</span>
+                    <span class="tool-label">Add Image</span>
+                    <input type="file" id="imageInput" accept="image/*" hidden onchange="handleImageUpload(this)">
+                </button>
+            </div>
+
+            <div class="tool-group" id="textProperties" style="display: none;">
+                <h3>Text Design</h3>
+                <div class="property-row">
+                    <label>Color</label>
+                    <input type="color" id="textColor" onchange="updateSelectedText('color', this.value)">
+                </div>
+                <div class="property-row">
+                    <label>Size</label>
+                    <input type="range" min="12" max="72" value="16" id="textSize"
+                        oninput="updateSelectedText('size', this.value + 'px')">
+                </div>
+                <div class="property-row">
+                    <button class="style-btn bold" onclick="toggleTextStyle('bold')">B</button>
+                    <button class="style-btn italic" onclick="toggleTextStyle('italic')">I</button>
+                    <button class="style-btn underline" onclick="toggleTextStyle('underline')">U</button>
+                </div>
+            </div>
+
+            <div class="tool-group">
+                <h3>Actions</h3>
+                <button class="tool-btn danger" onclick="deleteSelectedElement()">
+                    <span class="tool-icon">🗑️</span>
+                    <span class="tool-label">Delete Selected</span>
+                </button>
+                <button class="tool-btn warning" onclick="clearCanvas()">
+                    <span class="tool-icon">🧹</span>
+                    <span class="tool-label">Clear All</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Canvas Area -->
+        <main class="editor-canvas-area" id="dropZone">
+            <div id="pdfUploadPlaceholder" class="upload-placeholder">
+                <div class="placeholder-content">
+                    <svg class="upload-icon" viewBox="0 0 64 64">
+                        <path d="M32 16 L32 40 M20 28 L32 16 L44 28" stroke="currentColor" stroke-width="3"
+                            fill="none" />
+                        <rect x="12" y="44" width="40" height="4" rx="2" fill="currentColor" />
+                    </svg>
+                    <h2>Upload PDF to Edit</h2>
+                    <p>Drag & drop your PDF here or</p>
+                    <label class="btn-primary" for="pdfInput"
+                        style="display: inline-block; padding: 0.8rem 2rem; background: var(--primary-gradient); color: white; border-radius: 50px; font-weight: 600; cursor: pointer; transition: transform 0.2s;">Browse
+                        Files</label>
+                    <input type="file" id="pdfInput" accept=".pdf" hidden onchange="loadPDF(this)">
+                </div>
+            </div>
+
+            <div id="canvasWrapper" class="canvas-wrapper" style="display: none;">
+                <div id="editorPage" class="editor-page">
+                    <!-- PDF Content Layer -->
+                    <div id="pdfLayer" class="pdf-layer">
+                        <div class="mock-pdf-content">
+                            <!-- Simulated PDF Page -->
+                            <div class="pdf-header">
+                                <h1>Document Title</h1>
+                                <p class="date">February 13, 2026</p>
+                            </div>
+                            <div class="pdf-body">
+                                <p>This simulates a loaded PDF page. In a full production environment, this would render
+                                    the actual PDF content using PDF.js.</p>
+                                <p>You can drag items anywhere on this page.</p>
+                                <div class="pdf-chart-placeholder"></div>
+                                <p>Add text and images on top of this layer.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Editable Layer -->
+                    <div id="editLayer" class="edit-layer"></div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Notification Container -->
+    <div id="notificationArea"></div>
+
+    <script src="editor-script.js"></script>
+</body>
+
+</html>

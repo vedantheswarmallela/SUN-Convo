@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SUN-C | Skill Up Next Convo - File Converter</title>
+    <meta name="description"
+        content="Convert your files easily - PDF, PPTX, Word documents with our powerful online converter and PDF editor">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <!-- Hero Section with Main Image -->
+    <div class="hero-section">
+        <!-- Absolute Logo at Top Left -->
+        <div class="top-left-logo"
+            style="position: absolute; top: 2rem; left: 2rem; z-index: 10; display: flex; align-items: center; gap: 1rem;">
+            <span
+                style="font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 1.5rem; color: white; text-shadow: 0 2px 4px rgba(0,0,0,0.2);">SUN-C</span>
+        </div>
+
+        <div class="hero-overlay"></div>
+        <img src="Phoenix with Brilliant Plumage in Serene Sky.jpg" alt="SUN-C Hero Image" class="hero-image">
+        <div class="hero-content">
+            <h1 class="main-title">SUN-C</h1>
+            <p class="subtitle">Skill Up Next Convo</p>
+            <p class="tagline">Transform Your Documents Instantly</p>
+            <a href="#converters" class="scroll-indicator" style="cursor: pointer; display: block;">
+                <div class="scroll-arrow"></div>
+            </a>
+        </div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Navigation -->
+        <nav class="main-nav">
+            <div class="nav-brand">
+                <span class="brand-icon">🌞</span>
+                <span class="brand-text">SUN-C</span>
+            </div>
+            <div class="nav-links">
+                <a href="#converters" class="nav-link active">Converters</a>
+                <a href="#editor" class="nav-link">PDF Editor</a>
+                <a href="#about" class="nav-link">About</a>
+            </div>
+        </nav>
+
+        <!-- Conversion Options Section -->
+        <section id="converters" class="converters-section">
+            <h2 class="section-title">Choose Your Conversion</h2>
+            <p class="section-subtitle">Select the conversion type that fits your needs</p>
+
+            <div class="converter-grid">
+                <!-- Option 1: PDF to PPTX/Word -->
+                <div class="converter-card" data-converter="pdf">
+                    <div class="card-icon">
+                        <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="12" y="8" width="40" height="48" rx="4" fill="#E74C3C" opacity="0.2" />
+                            <rect x="12" y="8" width="40" height="48" rx="4" fill="none" stroke="#E74C3C"
+                                stroke-width="2" />
+                            <text x="32" y="36" font-size="12" fill="#E74C3C" text-anchor="middle"
+                                font-weight="bold">PDF</text>
+                        </svg>
+                    </div>
+                    <h3 class="card-title">PDF Converter</h3>
+                    <p class="card-description">Convert PDF files to PowerPoint presentations or Word documents</p>
+                    <div class="conversion-badges">
+                        <span class="badge">PDF → PPTX</span>
+                        <span class="badge">PDF → DOCX</span>
+                    </div>
+                    <button class="btn-primary" onclick="openConverter('pdf')">
+                        <span>Start Converting</span>
+                        <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M5 12h14M12 5l7 7-7 7" />
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- Option 2: PPTX to PDF/Word -->
+                <div class="converter-card" data-converter="pptx">
+                    <div class="card-icon">
+                        <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="12" y="8" width="40" height="48" rx="4" fill="#D35400" opacity="0.2" />
+                            <rect x="12" y="8" width="40" height="48" rx="4" fill="none" stroke="#D35400"
+                                stroke-width="2" />
+                            <text x="32" y="36" font-size="10" fill="#D35400" text-anchor="middle"
+                                font-weight="bold">PPTX</text>
+                        </svg>
+                    </div>
+                    <h3 class="card-title">PowerPoint Converter</h3>
+                    <p class="card-description">Convert PowerPoint presentations to PDF or Word documents</p>
+                    <div class="conversion-badges">
+                        <span class="badge">PPTX → PDF</span>
+                        <span class="badge">PPTX → DOCX</span>
+                    </div>
+                    <button class="btn-primary" onclick="openConverter('pptx')">
+                        <span>Start Converting</span>
+                        <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M5 12h14M12 5l7 7-7 7" />
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- Option 3: Word to PDF/PPTX -->
+                <div class="converter-card" data-converter="word">
+                    <div class="card-icon">
+                        <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="12" y="8" width="40" height="48" rx="4" fill="#2980B9" opacity="0.2" />
+                            <rect x="12" y="8" width="40" height="48" rx="4" fill="none" stroke="#2980B9"
+                                stroke-width="2" />
+                            <text x="32" y="36" font-size="11" fill="#2980B9" text-anchor="middle"
+                                font-weight="bold">DOC</text>
+                        </svg>
+                    </div>
+                    <h3 class="card-title">Word Converter</h3>
+                    <p class="card-description">Convert Word documents to PDF or PowerPoint presentations</p>
+                    <div class="conversion-badges">
+                        <span class="badge">DOCX → PDF</span>
+                        <span class="badge">DOCX → PPTX</span>
+                    </div>
+                    <button class="btn-primary" onclick="openConverter('word')">
+                        <span>Start Converting</span>
+                        <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M5 12h14M12 5l7 7-7 7" />
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- Option 4: PDF Editor -->
+                <div class="converter-card featured" data-converter="editor">
+                    <div class="featured-badge">✨ Featured</div>
+                    <div class="card-icon">
+                        <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="12" y="8" width="40" height="48" rx="4" fill="#8E44AD" opacity="0.2" />
+                            <rect x="12" y="8" width="40" height="48" rx="4" fill="none" stroke="#8E44AD"
+                                stroke-width="2" />
+                            <path d="M 25 25 L 35 25 M 25 32 L 39 32 M 25 39 L 32 39" stroke="#8E44AD" stroke-width="2"
+                                stroke-linecap="round" />
+                            <circle cx="45" cy="45" r="8" fill="#8E44AD" />
+                            <path d="M 42 45 L 44 47 L 48 43" stroke="white" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" fill="none" />
+                        </svg>
+                    </div>
+                    <h3 class="card-title">PDF Editor</h3>
+                    <p class="card-description">Edit text in your PDF files and download the modified version</p>
+                    <div class="conversion-badges">
+                        <span class="badge">Edit Text</span>
+                        <span class="badge">Download</span>
+                    </div>
+                    <button class="btn-primary featured-btn" onclick="openConverter('editor')">
+                        <span>Start Editing</span>
+                        <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M5 12h14M12 5l7 7-7 7" />
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- Option 5: Rename File -->
+                <div class="converter-card" data-converter="rename">
+                    <div class="card-icon">
+                        <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="12" y="8" width="40" height="48" rx="4" fill="#6BCF7F" opacity="0.2" />
+                            <rect x="12" y="8" width="40" height="48" rx="4" fill="none" stroke="#6BCF7F"
+                                stroke-width="2" />
+                            <path d="M24 40 L40 40 M24 24 L24 24" stroke="#6BCF7F" stroke-width="2"
+                                stroke-linecap="round" />
+                            <text x="32" y="36" font-size="24" fill="#6BCF7F" text-anchor="middle"
+                                font-weight="bold">Aa</text>
+                        </svg>
+                    </div>
+                    <h3 class="card-title">Rename File</h3>
+                    <p class="card-description">Upload any file and rename it quickly before downloading</p>
+                    <div class="conversion-badges">
+                        <span class="badge">Rename</span>
+                    </div>
+                    <button class="btn-primary" onclick="openConverter('rename')">
+                        <span>Start Renaming</span>
+                        <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M5 12h14M12 5l7 7-7 7" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section class="features-section">
+            <h2 class="section-title">Why Choose SUN-C?</h2>
+            <div class="features-grid">
+                <div class="feature-item">
+                    <div class="feature-icon">⚡</div>
+                    <h3>Lightning Fast</h3>
+                    <p>Convert files in seconds with our optimized processing</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">🔒</div>
+                    <h3>Secure & Private</h3>
+                    <p>Your files are processed securely and deleted after conversion</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">🎯</div>
+                    <h3>High Quality</h3>
+                    <p>Maintain formatting and quality in all conversions</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">💎</div>
+                    <h3>Free to Use</h3>
+                    <p>No hidden fees, unlimited conversions</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Converter Modal -->
+    <div id="converterModal" class="modal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeConverter()">&times;</button>
+            <div class="modal-header">
+                <h2 id="modalTitle">File Converter</h2>
+                <p id="modalSubtitle">Upload your file and select output format</p>
+            </div>
+            <div class="modal-body" id="modalBody">
+                <div class="upload-area" id="uploadArea">
+                    <svg class="upload-icon" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M32 16 L32 40 M20 28 L32 16 L44 28" stroke="currentColor" stroke-width="3" fill="none"
+                            stroke-linecap="round" stroke-linejoin="round" />
+                        <rect x="12" y="44" width="40" height="4" rx="2" fill="currentColor" />
+                    </svg>
+                    <h3>Drop your file here</h3>
+                    <p>or click to browse</p>
+                    <input type="file" id="fileInput" accept=".pdf,.pptx,.docx,.doc" hidden>
+                    <button class="btn-secondary" onclick="document.getElementById('fileInput').click()">Browse
+                        Files</button>
+                </div>
+                <div class="file-info" id="fileInfo" style="display: none;">
+                    <div class="file-preview">
+                        <div class="file-icon">📄</div>
+                        <div class="file-details">
+                            <h4 id="fileName">File Name</h4>
+                            <p id="fileSize">File Size</p>
+                        </div>
+                        <button class="btn-remove" onclick="removeFile()">✕</button>
+                    </div>
+                </div>
+                <div class="format-selection" id="formatSelection" style="display: none;">
+                    <h3>Select Output Format</h3>
+                    <div class="format-options" id="formatOptions">
+                        <!-- Dynamically populated -->
+                    </div>
+                </div>
+                <div class="conversion-progress" id="conversionProgress" style="display: none;">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                    <p id="progressText">Converting...</p>
+                </div>
+                <button class="btn-convert" id="convertBtn" style="display: none;" onclick="convertFile()">
+                    Convert File
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- PDF Editor Modal -->
+    <div id="editorModal" class="modal">
+        <div class="modal-content editor-modal">
+            <button class="modal-close" onclick="closeEditor()">&times;</button>
+            <div class="modal-header">
+                <h2>PDF Editor</h2>
+                <p>Upload a PDF to edit text content</p>
+            </div>
+            <div class="modal-body">
+                <div class="upload-area" id="editorUploadArea">
+                    <svg class="upload-icon" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M32 16 L32 40 M20 28 L32 16 L44 28" stroke="currentColor" stroke-width="3" fill="none"
+                            stroke-linecap="round" stroke-linejoin="round" />
+                        <rect x="12" y="44" width="40" height="4" rx="2" fill="currentColor" />
+                    </svg>
+                    <h3>Drop your PDF here</h3>
+                    <p>or click to browse</p>
+                    <input type="file" id="pdfEditorInput" accept=".pdf" hidden>
+                    <button class="btn-secondary" onclick="document.getElementById('pdfEditorInput').click()">Browse
+                        PDF</button>
+                </div>
+                <div class="editor-workspace" id="editorWorkspace" style="display: none;">
+                    <div class="editor-toolbar">
+                        <button class="toolbar-btn" onclick="addText()">
+                            <span>➕ Add Text</span>
+                        </button>
+                        <button class="toolbar-btn" onclick="saveEdits()">
+                            <span>💾 Save Changes</span>
+                        </button>
+                        <button class="toolbar-btn" onclick="downloadEditedPDF()">
+                            <span>⬇️ Download PDF</span>
+                        </button>
+                    </div>
+                    <div class="editor-canvas" id="editorCanvas">
+                        <div class="pdf-page" id="pdfPage">
+                            <p class="editor-instruction">Click "Add Text" to insert editable text boxes</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>SUN-C</h3>
+                <p>Skill Up Next Convo - Your trusted file conversion partner</p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <a href="#converters">Converters</a>
+                <a href="#editor">PDF Editor</a>
+                <a href="#about">About</a>
+            </div>
+            <div class="footer-section">
+                <h4>Support</h4>
+                <a href="#">Help Center</a>
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 SUN-C. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
