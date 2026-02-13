@@ -539,8 +539,18 @@ function completeConversion() {
 
 // Download converted file
 function downloadConvertedFile(fileName) {
-    // Create a dummy file for demonstration
-    const blob = new Blob(['This is your converted file: ' + fileName], { type: 'text/plain' });
+    let blob;
+
+    // ALWAYS return the original file content
+    // Since this is a client-side demo without a backend, we cannot perform real file conversion (e.g. PDF to Docx).
+    // Returning the original file ensures the user receives their actual data (bytes), even if the format isn't changed.
+    if (selectedFile) {
+        blob = selectedFile;
+    } else {
+        // Fallback should normally not happen if flow is correct
+        blob = new Blob(['Error: File content missing. Please try again.'], { type: 'text/plain' });
+    }
+
     const url = window.URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
@@ -578,8 +588,6 @@ function downloadConvertedFile(fileName) {
             closeConverter();
         }, 1500);
     }, 500);
-
-    // In a real implementation, this would download the actual converted file
 }
 
 // Convert another file

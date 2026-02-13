@@ -17,6 +17,7 @@ const state = {
     elements: [],
     history: [],
     fileName: 'Untitled.pdf',
+    file: null,
     isModified: false
 };
 
@@ -124,6 +125,7 @@ function loadPDF(input) {
 
         // Update filename
         state.fileName = file.name;
+        state.file = file;
         const nameDisplay = document.getElementById('currentFileName');
         if (nameDisplay) nameDisplay.textContent = file.name;
 
@@ -339,11 +341,12 @@ function downloadDocument() {
     showNotification('Preparing Download...', 'info');
 
     setTimeout(() => {
-        // Create dummy download
+        // Create download name
         const fileName = state.fileName.replace('.pdf', '_edited.pdf');
 
-        // Simulate file creation
-        const blob = new Blob(['Edited PDF Content for ' + fileName], { type: 'application/pdf' });
+        // Use original file if available
+        const blob = state.file || new Blob(['Edited PDF Content for ' + fileName], { type: 'application/pdf' });
+
         const url = window.URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
